@@ -80,7 +80,7 @@ const axes=r=>r.kind==="Game"?GAME_AXES:AXES;
 const VERDICTS=["Skip","Wait for a sale","Pay full price","Clear your weekend"];
 const MOODS={pitch:["#06301c","#efffe9","#b6ff3b"],horror:["#1d0508","#ffe9e4","#ff4a3d"],drama:["#f4e9d8","#2b2118","#8a3b12"],racing:["#04263a","#eafcff","#ffd21f"]};
 const REVIEWS=[
-{id:"ea-fc-27",kind:"Game",title:"EA FC 27",mood:"pitch",scores:[null,2,4,8,3],verdict:1,poop:true,body:"Full review coming soon."}];
+{id:"ea-fc-27",kind:"Game",title:"EA FC 27",mood:"pitch",scores:[null,2,4,8,3],verdict:1,poop:true,on:"PC",body:"Full review coming soon."}];
 const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [100+r*Math.cos(a),100+r*Math.sin(a)]};
 const poly=v=>v.map((s,i)=>pt(i,s*7).join()).join(" ");
 function sigil(r){return `<svg viewBox="25 22 150 143" role="img" aria-label="${axes(r).map((a,i)=>a+" "+r.scores[i]+" of 10").join(", ")}"><polygon points="${poly([10,10,10,10,10])}" fill="none" stroke="var(--ink)" opacity=".3"/><polygon points="${poly(r.scores)}" fill="var(--hi)" fill-opacity=".55" stroke="var(--hi)" stroke-width="3"/></svg><ul class="scores">${axes(r).map((a,i)=>`<li><span>${a}</span><b>${r.scores[i]==null?"N/A":r.scores[i]+"/10"}</b></li>`).join("")}</ul>`}
