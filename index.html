@@ -78,14 +78,12 @@ const AXES=["Story","Cinematography","Direction","Performance","Music"];
 const GAME_AXES=["Story","Gameplay","Art design","Replayability","Soundtrack"];
 const axes=r=>r.kind==="Game"?GAME_AXES:AXES;
 const VERDICTS=["Skip","Wait for a sale","Pay full price","Clear your weekend"];
-const MOODS={horror:["#1d0508","#ffe9e4","#ff4a3d"],drama:["#f4e9d8","#2b2118","#8a3b12"],racing:["#04263a","#eafcff","#ffd21f"]};
+const MOODS={pitch:["#06301c","#efffe9","#b6ff3b"],horror:["#1d0508","#ffe9e4","#ff4a3d"],drama:["#f4e9d8","#2b2118","#8a3b12"],racing:["#04263a","#eafcff","#ffd21f"]};
 const REVIEWS=[
-{id:"sample-game",kind:"Game",title:"Sample game",mood:"horror",scores:[7,9,10,6,4],verdict:3,best:true,on:"PC",tags:["Needs full focus","Weekend binge"],body:"Your review goes here. These scores are only there to show the shape."},
-{id:"sample-bad-game",kind:"Game",title:"Sample bad game",mood:"racing",scores:[2,3,2,1,1],verdict:0,poop:true,on:"PS5",tags:["Brain off"],body:"Your review goes here. These scores are only there to show the shape."},
-{id:"sample-movie",kind:"Movie",title:"Sample movie",mood:"drama",tags:["Weeknight friendly"],scores:[9,7,6,9,5],verdict:2,body:"Your review goes here. These scores are only there to show the shape."}];
+{id:"ea-fc-27",kind:"Game",title:"EA FC 27",mood:"pitch",scores:[null,2,4,8,3],verdict:1,poop:true,body:"Full review coming soon."}];
 const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [100+r*Math.cos(a),100+r*Math.sin(a)]};
 const poly=v=>v.map((s,i)=>pt(i,s*7).join()).join(" ");
-function sigil(r){return `<svg viewBox="25 22 150 143" role="img" aria-label="${axes(r).map((a,i)=>a+" "+r.scores[i]+" of 10").join(", ")}"><polygon points="${poly([10,10,10,10,10])}" fill="none" stroke="var(--ink)" opacity=".3"/><polygon points="${poly(r.scores)}" fill="var(--hi)" fill-opacity=".55" stroke="var(--hi)" stroke-width="3"/></svg><ul class="scores">${axes(r).map((a,i)=>`<li><span>${a}</span><b>${r.scores[i]}/10</b></li>`).join("")}</ul>`}
+function sigil(r){return `<svg viewBox="25 22 150 143" role="img" aria-label="${axes(r).map((a,i)=>a+" "+r.scores[i]+" of 10").join(", ")}"><polygon points="${poly([10,10,10,10,10])}" fill="none" stroke="var(--ink)" opacity=".3"/><polygon points="${poly(r.scores)}" fill="var(--hi)" fill-opacity=".55" stroke="var(--hi)" stroke-width="3"/></svg><ul class="scores">${axes(r).map((a,i)=>`<li><span>${a}</span><b>${r.scores[i]==null?"N/A":r.scores[i]+"/10"}</b></li>`).join("")}</ul>`}
 const style=r=>{const[b,i,h]=MOODS[r.mood];return `--bg:${b};--ink:${i};--hi:${h}`};
 let filter="All",cat="";
 const CATS=["Weeknight friendly","Weekend binge","Brain off","Needs full focus","Easy to drop and resume"];
@@ -99,7 +97,7 @@ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cat=cat===b.dataset.c
 app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()})}
 function seal(r){if(r.kind!=="Game")return "";return r.best?`<div class="seal">🐐<br>Certified<br>GOAT</div>`:r.poop?`<div class="seal poop">💩<br>Certified<br>Poop</div>`:""}
 function played(r){return r.kind==="Game"&&r.on?`<p class="played">Played on ${r.on}</p>`:""}
-function timecard(r){return `<div class="timecard">${axes(r).map((a,i)=>`<div class="row"><span>${a}</span><b>${r.scores[i]}/10</b><div class="punches" aria-hidden="true">${Array.from({length:10},(_,n)=>`<i class="${n<r.scores[i]?"on":""}" style="--n:${n}"></i>`).join("")}</div></div>`).join("")}</div>`}
+function timecard(r){return `<div class="timecard">${axes(r).map((a,i)=>`<div class="row"><span>${a}</span><b>${r.scores[i]==null?"N/A":r.scores[i]+"/10"}</b><div class="punches" aria-hidden="true">${Array.from({length:10},(_,n)=>`<i class="${n<r.scores[i]?"on":""}" style="--n:${n}"></i>`).join("")}</div></div>`).join("")}</div>`}
 function hero(){const s=[[9,5,8,6,10],[5,10,6,9,7],[8,7,10,5,6],[9,5,8,6,10]].map(poly);const move=matchMedia("(prefers-reduced-motion: reduce)").matches?"":`<animate attributeName="points" values="${s.join(";")}" dur="10s" repeatCount="indefinite"/>`;return `<svg viewBox="0 0 200 200" aria-hidden="true">${[10,7,4].map(n=>`<polygon points="${poly([n,n,n,n,n])}" fill="none" stroke="#f3efff" opacity=".2"/>`).join("")}<polygon points="${s[0]}" fill="#ff5fa255" stroke="#ff5fa2" stroke-width="3">${move}</polygon></svg>`}
 addEventListener("pointermove",e=>{const c=e.target.closest(".card");document.querySelectorAll(".card").forEach(k=>{let x=0,y=0;if(k===c){const b=k.getBoundingClientRect();x=(e.clientX-b.left)/b.width-.5;y=(e.clientY-b.top)/b.height-.5}k.style.setProperty("--ry",x*12+"deg");k.style.setProperty("--rx",-y*12+"deg")})});
 addEventListener("hashchange",render);render();
