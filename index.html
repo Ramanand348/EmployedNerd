@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Employed Nerd</title>
+<meta name="claude:search" content="A review site for video games and movies from the viewpoint of someone with a day job. Each title gets a punched timecard of five scores and a verdict called the Price of Time. Dark indigo home page, with a different colour mood and animation for each review, with tilting poster cards.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#17123a;color:#f3efff;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:32px 20px}
+h1{font-size:clamp(2.6rem,11vw,6rem);line-height:.95;margin:0 0 12px;font-weight:800}
+nav{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+button,.back{font:inherit;background:none;color:inherit;border:2px solid currentColor;border-radius:99px;padding:4px 16px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:#f3efff;color:#17123a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--bg);padding:22px;border:2px solid var(--hi)}
+h2{margin:8px 0;line-height:1.1;font-size:1.7rem}
+svg{display:block;width:100%;max-width:260px;margin:auto;overflow:visible}
+svg text{fill:var(--ink);font-size:11px}
+.stub{display:inline-block;background:var(--hi);color:var(--bg);font-weight:800;padding:6px 18px;border-left:4px dashed var(--bg)}
+.review{background:var(--bg);color:var(--ink);padding:32px 22px;border-top:10px solid var(--hi)}
+.review h2{font-size:clamp(2rem,8vw,4rem)}
+.body{max-width:65ch;white-space:pre-line}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+body{min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 25% 30%,#7b2ff766,transparent 35%),radial-gradient(circle at 75% 25%,#00d4c84d,transparent 32%),radial-gradient(circle at 55% 80%,#ff3d8155,transparent 35%);animation:drift 18s ease-in-out infinite alternate}
+h1,h2{font-family:"Unbounded","Bricolage Grotesque",sans-serif}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;gap:24px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero svg{max-width:320px;--hi:#ff5fa2;filter:drop-shadow(0 0 18px #ff5fa2aa);animation:spin 40s linear infinite}
+.card{position:relative;overflow:hidden;border-radius:140px 140px 10px 10px;padding-top:56px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,box-shadow .3s;animation:rise .8s both}
+.card:nth-child(2){animation-delay:.15s}
+.card:hover,.card:focus-visible{box-shadow:0 18px 60px -12px var(--hi)}
+.card>*{position:relative}
+.card::after,.review::after{content:"";position:absolute;inset:0;pointer-events:none}
+.review{position:relative;overflow:hidden;animation:open .7s both}
+.horror::after{background:radial-gradient(circle at 50% 35%,transparent 35%,#000c);animation:beat 2.4s infinite}
+.drama::after{background:linear-gradient(105deg,transparent 40%,#fff9 50%,transparent 60%) 0 0/300% 100%;animation:sweep 6s ease-in-out infinite}
+.racing::after{background:repeating-linear-gradient(115deg,transparent 0 38px,#fff2 38px 41px);animation:speed .5s linear infinite}
+svg polygon+polygon{transform-origin:100px 100px;animation:bloom 1.2s .3s cubic-bezier(.3,1.6,.5,1) both}
+.stub{animation:stamp .5s .9s both}
+.seal{width:112px;aspect-ratio:1;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate;color:#2a1800;font:800 12px/1.3 "Unbounded",sans-serif;text-align:center;animation:stamp .6s 1.2s both}
+.seal::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:conic-gradient(#ffb300,#fff3b0,#ff8a00,#ffe066,#ffb300);animation:spin 6s linear infinite}
+.seal::after{content:"";position:absolute;inset:7px;border:2px dashed #2a1800;border-radius:50%}
+.seal.poop{color:#fff}
+.seal.poop::before{background:conic-gradient(#4a2a12,#8b5a2b,#3b1f0c,#7a4a20,#4a2a12)}
+.seal.poop::after{border-color:#fff}
+.rigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.rigs>div{border-top:3px solid #ff5fa2;padding-top:4px}
+.rigs h3{margin:6px 0;font-size:1.05rem}.rigs p{margin:0}.rigs a{color:#6ff3e8}
+.played{font-weight:800}
+.scores{list-style:none;padding:0;max-width:300px;margin:18px auto}
+.scores li{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--hi);border-radius:99px;padding:1px 10px;font-size:.85rem}
+.timecard{max-width:360px;margin:20px auto}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:14px}
+.punches{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.punches i{height:18px;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.punches i.on{background:var(--hi);border-color:var(--hi);animation:punch .3s calc(var(--n)*60ms) both}
+@keyframes punch{from{opacity:0;scale:1.6}}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(20deg)}}
+@keyframes rise{from{opacity:0;translate:0 40px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}}
+@keyframes stamp{from{opacity:0;scale:2.2;rotate:-14deg}}
+@keyframes open{from{clip-path:circle(0 at 50% 20%)}to{clip-path:circle(150% at 50% 20%)}}
+@keyframes beat{15%{opacity:.4}30%{opacity:1}45%{opacity:.6}}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes speed{to{translate:-45px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{transform:none}}
+</style></head><body><main id="app"></main>
+<script>
+const AXES=["Story","Cinematography","Direction","Performance","Music"];
+const GAME_AXES=["Story","Gameplay","Art design","Replayability","Soundtrack"];
+const axes=r=>r.kind==="Game"?GAME_AXES:AXES;
+const VERDICTS=["Skip","Wait for a sale","Pay full price","Clear your weekend"];
+const MOODS={horror:["#1d0508","#ffe9e4","#ff4a3d"],drama:["#f4e9d8","#2b2118","#8a3b12"],racing:["#04263a","#eafcff","#ffd21f"]};
+const REVIEWS=[
+{id:"sample-game",kind:"Game",title:"Sample game",mood:"horror",scores:[7,9,10,6,4],verdict:3,best:true,on:"PC",tags:["Needs full focus","Weekend binge"],body:"Your review goes here. These scores are only there to show the shape."},
+{id:"sample-bad-game",kind:"Game",title:"Sample bad game",mood:"racing",scores:[2,3,2,1,1],verdict:0,poop:true,on:"PS5",tags:["Brain off"],body:"Your review goes here. These scores are only there to show the shape."},
+{id:"sample-movie",kind:"Movie",title:"Sample movie",mood:"drama",tags:["Weeknight friendly"],scores:[9,7,6,9,5],verdict:2,body:"Your review goes here. These scores are only there to show the shape."}];
+const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [100+r*Math.cos(a),100+r*Math.sin(a)]};
+const poly=v=>v.map((s,i)=>pt(i,s*7).join()).join(" ");
+function sigil(r){return `<svg viewBox="25 22 150 143" role="img" aria-label="${axes(r).map((a,i)=>a+" "+r.scores[i]+" of 10").join(", ")}"><polygon points="${poly([10,10,10,10,10])}" fill="none" stroke="var(--ink)" opacity=".3"/><polygon points="${poly(r.scores)}" fill="var(--hi)" fill-opacity=".55" stroke="var(--hi)" stroke-width="3"/></svg><ul class="scores">${axes(r).map((a,i)=>`<li><span>${a}</span><b>${r.scores[i]}/10</b></li>`).join("")}</ul>`}
+const style=r=>{const[b,i,h]=MOODS[r.mood];return `--bg:${b};--ink:${i};--hi:${h}`};
+let filter="All",cat="";
+const CATS=["Weeknight friendly","Weekend binge","Brain off","Needs full focus","Easy to drop and resume"];
+function tags(r){return `<p class="tags">${(r.tags||[]).map(t=>`<span>${t}</span>`).join("")}</p>`}
+function render(){
+const app=document.getElementById("app"),r=REVIEWS.find(x=>x.id===location.hash.slice(1));
+if(r){app.innerHTML=`<p><a class="back" href="#home">All reviews</a></p><article class="review ${r.mood}" style="${style(r)}"><h2>${r.title}</h2><p>${r.kind}</p>${played(r)}${tags(r)}${seal(r)}<span class="stub">${VERDICTS[r.verdict]}</span>${timecard(r)}<p class="body">${r.body}</p></article>`;scrollTo(0,0);return}
+const list=REVIEWS.filter(x=>(filter==="All"||x.kind===filter)&&(!cat||(x.tags||[]).includes(cat)));
+app.innerHTML=`<header class="hero"><div><h1>The Employed Nerd</h1><p>Ram’s reviews of games and movies, from someone with a day job and only the evenings to spare.</p></div></header><section class="rigs"><div><h3>My PC</h3><p>Asus ROG Strix G15 laptop<br>AMD Ryzen 7 6800H<br>RTX 3050, 4 GB<br>16 GB RAM, 1 TB SSD</p></div><div><h3>My console</h3><p>PlayStation 5, 1 TB</p></div><div><h3>Find me on Steam</h3><p><a href="https://steamcommunity.com/id/ram_hari348/" target="_blank" rel="noopener">ram_hari348</a></p></div></section><nav>${["All","Game","Movie"].map(f=>`<button aria-pressed="${f===filter}" data-f="${f}">${f==="All"?"All":f+"s"}</button>`).join("")}</nav><h3>What kind of evening is it?</h3><nav>${CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}</nav>${list.length?"":"<p>Nothing here yet.</p>"}<div class="grid">${list.map(x=>`<a class="card ${x.mood}" style="${style(x)}" href="#${x.id}">${seal(x)}${timecard(x)}<h2>${x.title}</h2>${played(x)}${tags(x)}<span class="stub">${VERDICTS[x.verdict]}</span></a>`).join("")}</div>`;
+app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cat=cat===b.dataset.c?"":b.dataset.c;render()});
+app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()})}
+function seal(r){if(r.kind!=="Game")return "";return r.best?`<div class="seal">🐐<br>Certified<br>GOAT</div>`:r.poop?`<div class="seal poop">💩<br>Certified<br>Poop</div>`:""}
+function played(r){return r.kind==="Game"&&r.on?`<p class="played">Played on ${r.on}</p>`:""}
+function timecard(r){return `<div class="timecard">${axes(r).map((a,i)=>`<div class="row"><span>${a}</span><b>${r.scores[i]}/10</b><div class="punches" aria-hidden="true">${Array.from({length:10},(_,n)=>`<i class="${n<r.scores[i]?"on":""}" style="--n:${n}"></i>`).join("")}</div></div>`).join("")}</div>`}
+function hero(){const s=[[9,5,8,6,10],[5,10,6,9,7],[8,7,10,5,6],[9,5,8,6,10]].map(poly);const move=matchMedia("(prefers-reduced-motion: reduce)").matches?"":`<animate attributeName="points" values="${s.join(";")}" dur="10s" repeatCount="indefinite"/>`;return `<svg viewBox="0 0 200 200" aria-hidden="true">${[10,7,4].map(n=>`<polygon points="${poly([n,n,n,n,n])}" fill="none" stroke="#f3efff" opacity=".2"/>`).join("")}<polygon points="${s[0]}" fill="#ff5fa255" stroke="#ff5fa2" stroke-width="3">${move}</polygon></svg>`}
+addEventListener("pointermove",e=>{const c=e.target.closest(".card");document.querySelectorAll(".card").forEach(k=>{let x=0,y=0;if(k===c){const b=k.getBoundingClientRect();x=(e.clientX-b.left)/b.width-.5;y=(e.clientY-b.top)/b.height-.5}k.style.setProperty("--ry",x*12+"deg");k.style.setProperty("--rx",-y*12+"deg")})});
+addEventListener("hashchange",render);render();
+</script></body></html>
